@@ -16,3 +16,5 @@ Ideas for improving the project, to choose from at the end.
 | Match products between cart and purchase by more than exact name | 6 | Medium | Would make the category rates trustworthy |
 | Let the reader change the sizing assumptions in the dashboard | 7 | Small | Interactive, and shows the estimate is open to challenge |
 | Simulate the A/B test 1,000 times to show how often it finds the lift | 8 | Medium | Makes 80% power easy to see and explain |
+| Put the daily cart tracking chart on the dashboard | 9 | Small | Shows the audit, which few student projects have |
+| Record a 30-second video of the dashboard for the README | 10 | Small | Employers see it without clicking a link |

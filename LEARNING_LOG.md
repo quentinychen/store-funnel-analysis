@@ -38,3 +38,7 @@
 | Power calculation | How many users a test needs | `src/step07_sizing_and_test.py` |
 | Guardrail metric | Something that must not get worse | [step 8](docs/explained/08_ab_test.md) |
 | Relative and absolute lift | 10% more than 29.0% is 2.9 points | [step 8](docs/explained/08_ab_test.md) |
+| Streamlit | Turns a Python script into a web page that reruns on every click | `app.py` |
+| Caching | Keeps a loaded table in memory | `app.py` |
+| Headless browser | A browser that runs with no window | `src/step10_readme_chart.py` |
+| Answer first | The conclusion comes before the evidence | `README.md` |

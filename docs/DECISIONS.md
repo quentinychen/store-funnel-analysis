@@ -126,3 +126,10 @@ Every real choice in the project: the options, the pick, the reason, and what wo
 - **Picked:** purchases, with checkout starts as the secondary metric.
 - **Why:** a page could push more people into checkout without selling more.
 - **Cost:** a longer test, 9 weeks against 3.
+
+## 19. Where the dashboard gets its data
+
+- **Options:** query BigQuery live, or read saved tables.
+- **Picked:** saved tables in `data/summary/`.
+- **Why:** it's fast and free, and no key has to be stored on a public website.
+- **What would change it:** data that updates every day.

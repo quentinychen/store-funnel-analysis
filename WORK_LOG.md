@@ -177,3 +177,37 @@ A diary of the project, newest entry last.
 **What changed in the plan:** nothing.
 
 **Data used so far:** 31.7 GB by dry run, about 3% of the free monthly 1 TiB.
+
+## Step 9: Dashboard (Dec 18, 2026)
+
+**Goal:** one simple page that shows the answer.
+
+**What was done**
+- Built [app.py](app.py) with Streamlit and put the charts in [src/charts.py](src/charts.py).
+- Wrote [docs/explained/09_dashboard.md](docs/explained/09_dashboard.md).
+
+**Key results:** all 32 filter combinations work, and the unfiltered numbers match step 3.
+
+**Decisions:** read small saved tables and never BigQuery, so it can be hosted free with no key.
+
+**Problems:** none.
+
+**What changed in the plan:** the source filter stays, as planned, but the page warns that source is unreliable.
+
+## Step 10: Write-up (Dec 18, 2026)
+
+**Goal:** a README that gives the answer first, and a one-page PM summary.
+
+**What was done**
+- Wrote [README.md](README.md), [docs/pm_writeup.md](docs/pm_writeup.md) and [docs/explained/10_writeup.md](docs/explained/10_writeup.md).
+- Made the README chart with [src/step10_readme_chart.py](src/step10_readme_chart.py).
+
+**Key results:** every number in the README comes from a file in `data/summary/`.
+
+**Decisions:** say clearly that the hypothesis was wrong, and that Claude Code wrote the code.
+
+**Problems:** the chart script said it had saved a picture when it hadn't. It now waits for the file and fails if there isn't one.
+
+**What changed in the plan:** nothing.
+
+**Waiting on Quentin:** the "How I built this" TODO in the README, and an OK before anything goes to GitHub.

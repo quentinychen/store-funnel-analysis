@@ -1,0 +1,7 @@
+# One fixed light theme, because the chart colours were chosen for a white background.
+[theme]
+base = "light"
+primaryColor = "#257de0"
+
+[browser]
+gatherUsageStats = false
