@@ -1,0 +1,12 @@
+# The virtual environment: hundreds of MB, rebuilt from requirements.txt
+.venv/
+# Raw query results: can be re-created by running the SQL again
+data/raw/
+# Personal settings (your Google Cloud project ID) and anything secret
+.env
+*credentials*.json
+.streamlit/secrets.toml
+# Files Python and editors create by themselves
+__pycache__/
+*.pyc
+.vscode/
