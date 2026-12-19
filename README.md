@@ -87,7 +87,7 @@ Every query does a free dry run first. All of them together read about 32 GB of 
 | `sql/` | One commented file per query. The core one is [03b_closed_funnel.sql](sql/03b_closed_funnel.sql) |
 | `src/` | One Python script per step |
 | `data/summary/` | The results behind every number on this page |
-| `docs/` | The audit, hypothesis, decisions, and an explanation of every step. Start with the [study guide](docs/STUDY_GUIDE.md) |
+| `docs/` | The audit, hypothesis, decisions, and an explanation of every step. Start with the [funnel explanation](docs/explained/03_funnel.md) |
 
 ## What I'd do next
 

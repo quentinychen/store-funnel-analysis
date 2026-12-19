@@ -211,3 +211,15 @@ A diary of the project, newest entry last.
 **What changed in the plan:** nothing.
 
 **Waiting on Quentin:** the "How I built this" TODO in the README, and an OK before anything goes to GitHub.
+
+## Step 11: Getting ready for GitHub (Dec 19, 2026)
+
+**Goal:** publish the project with only the files Quentin approved.
+
+**What was done**
+- Quentin approved a public repository named `store-funnel-analysis`, without the personal study files.
+- Took those files out of every earlier commit, because old commits stay visible after a file is deleted. They're still on the PC.
+
+**Problems:** removing files from old commits gives the commits new IDs. Nothing had been uploaded, so nobody was affected.
+
+**Waiting on Quentin:** installing the GitHub CLI and signing in.
