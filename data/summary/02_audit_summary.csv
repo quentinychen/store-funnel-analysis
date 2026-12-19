@@ -1,0 +1,49 @@
+check,value
+days before clean window,25.0
+days before clean window with zero add_to_cart,18.0
+"median add_to_cart per day, before",0.0
+"median add_to_cart per day, clean window",656.0
+"lowest add_to_cart day, clean window",229.0
+sessions with begin_checkout,11106.0
+sessions with add_shipping_info,11105.0
+"share within 1 second of each other, all days",0.854
+"share within 1 second of each other, clean window",0.9974
+"purchase sessions, all days",4848.0
+"purchase sessions with no earlier view_item, all days",175.0
+"purchase sessions with no earlier add_to_cart, all days",2031.0
+"purchase sessions with no earlier begin_checkout, all days",3.0
+"purchase sessions with no earlier add_payment_info, all days",3.0
+"purchase sessions, clean window",3625.0
+"purchase sessions with no earlier view_item, clean window",143.0
+"purchase sessions with no earlier add_to_cart, clean window",902.0
+"purchase sessions with no earlier begin_checkout, clean window",1.0
+"purchase sessions with no earlier add_payment_info, clean window",1.0
+clean window purchase sessions with no cart event at all,873.0
+"  of those, same user carted in an earlier session",234.0
+"share where first add_to_cart is before first view_item, clean window",0.0019
+"share where first begin_checkout is before first add_to_cart, clean window",0.1051
+"share where first add_payment_info is before first begin_checkout, clean window",0.0
+"share where first purchase is before first add_payment_info, clean window",0.0
+"share where view_item and add_to_cart have the same timestamp, clean window",0.1498
+purchase events,5692.0
+purchase events with no transaction ID,906.0
+repeat purchase events (same session and ID),320.0
+"revenue in repeat events, USD",21518.0
+transaction IDs shared by different users,15.0
+"revenue as recorded, USD",362165.0
+"revenue after removing repeats, USD",339343.0
+share of recorded revenue that was repeats,0.063
+purchase events with zero revenue,450.0
+"  of those, with no items listed",450.0
+"  of those, on Jan 26 to 31",232.0
+all purchase events on Jan 26 to 31,282.0
+purchase sessions with only zero-revenue purchases,402.0
+purchase events with items to compare,5242.0
+share where revenue equals the item sum exactly,0.809
+share within 1 USD,0.983
+"largest gap, USD",4.0
+view_item events,386068.0
+view_item events with an empty item list,144192.0
+  share of those whose page title is a product name,0.9225
+"  share of the rest on category, home or search pages",0.9706
+share of add_to_cart events that list exactly 12 items,0.9069

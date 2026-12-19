@@ -1,7 +1,5 @@
 # Step 0: Setup
 
-**Status:** the folder, packages and query runner are done. The first real BigQuery query is waiting for the Google sign-in, so the "result" section at the end is not filled in yet.
-
 ## What this step does and why it matters
 
 This step builds the workshop before any analysis happens. By the end, the project has:
@@ -119,13 +117,15 @@ The choices with their reasons are in [DECISIONS.md](../DECISIONS.md).
 
 - `pip check` found no conflicts between packages.
 - `run_sql()` was tested with a pretend BigQuery, so no account was needed. The test confirmed four things: it saves a result, it reuses that result, it runs again when the SQL changes, and it blocks a query over the limit.
-- **Not checked yet:** the real connection.
+- The test query ran on the real BigQuery and found events on the right day.
 
 ## Problems along the way
 
 Typing `python` on this PC gives "Python was not found". The cause is that Windows ships a placeholder called `python` that only points to the Microsoft Store. The real Python is started with `py`. Inside this project, use `.venv\Scripts\python.exe`, which always works and always uses the right packages.
 
 Typing `gcloud` gave "running scripts is disabled on this system". PowerShell has a safety rule, the **execution policy**, that blocks script files ending in `.ps1`. Google installs both `gcloud.ps1` and `gcloud.cmd`, and PowerShell picks the first. Typing `gcloud.cmd` runs the other one, which the rule doesn't cover. The common advice online is to loosen the policy, but that weakens a protection for no gain here.
+
+The first sign-in failed with "scope is required but not consented". A **scope** is one permission that a program asks for. Google's page shows it as a checkbox, and the Google Cloud one wasn't ticked.
 
 ## Mistakes beginners usually make here
 
@@ -136,4 +136,4 @@ Typing `gcloud` gave "running scripts is disabled on this system". PowerShell ha
 
 ## Result
 
-_To be filled in after the first real query._
+The dry run said 0.0003 GB. The query returned 31,272 events, all on Nov 1, 2020. The connection works.

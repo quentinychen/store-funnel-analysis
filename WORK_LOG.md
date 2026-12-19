@@ -2,7 +2,7 @@
 
 A diary of the project, newest entry last.
 
-## Step 0: Setup (Dec 18, 2026) - in progress
+## Step 0: Setup (Dec 18, 2026)
 
 **Goal:** get a working project folder and prove that Python can reach BigQuery.
 
@@ -15,7 +15,7 @@ A diary of the project, newest entry last.
 
 **Key results**
 - All packages installed with no conflicts.
-- The query function passed its tests against a pretend BigQuery. No real query has run yet, so there are no data results.
+- The query function passed its tests against a pretend BigQuery. The real test query then found 31,272 events on Nov 1, 2020.
 
 **Decisions** (reasons in [docs/DECISIONS.md](docs/DECISIONS.md))
 - Python 3.13, exact package versions, a 5 GB limit per query, and a private GitHub email on commits.
@@ -23,9 +23,69 @@ A diary of the project, newest entry last.
 **Problems and fixes**
 - `python` opens a Microsoft Store placeholder on this PC. Fix: use `py`, or `.venv\Scripts\python.exe` inside the project.
 - `gcloud` failed with "running scripts is disabled on this system". PowerShell blocks script files (`.ps1`) by default, and it picked `gcloud.ps1`. Fix: type `gcloud.cmd`, which does the same job. No security setting was changed.
+- The first Google sign-in failed because the Google Cloud permission box was not ticked. Fix: sign in again and tick it.
 
 **What changed in the plan**
 - Python 3.13 is used, not 3.12, because it was already installed.
 
-**Waiting on Quentin**
-- Create the BigQuery project, install the Google Cloud CLI, sign in, and share the project ID.
+## Step 1: Explore (Dec 18, 2026)
+
+**Goal:** learn what the data contains before calculating anything.
+
+**What was done**
+- Ran six queries, [sql/01a](sql/01a_event_counts.sql) to [01f](sql/01f_item_categories.sql), with [src/step01_explore.py](src/step01_explore.py).
+- Wrote [docs/explained/01_explore.md](docs/explained/01_explore.md).
+
+**Key results**
+- 4,295,584 events, 270,154 users and 360,129 sessions, with all 92 days present.
+- Using the session number alone would undercount sessions by 10,584. 845 sessions cross midnight.
+- Device is never unknown. Session medium is unknown for 35.1% of sessions.
+- `add_to_cart` appears on only 74 of 92 days.
+
+**Decisions:** use session medium for the source split, with unknown as its own group.
+
+**Problems:** product category names differ between the cart and the purchase, so step 6 must match products by name.
+
+**What changed in the plan:** nothing yet.
+
+## Step 2: Tracking audit (Dec 18, 2026)
+
+**Goal:** find out if the funnel events can be trusted.
+
+**What was done**
+- Ran five queries, [sql/02a](sql/02a_funnel_events_by_day.sql) to [02e](sql/02e_view_item_page_types.sql), with [src/step02_tracking_audit.py](src/step02_tracking_audit.py).
+- Wrote the findings in [docs/tracking_audit.md](docs/tracking_audit.md) and the method in [docs/explained/02_tracking_audit.md](docs/explained/02_tracking_audit.md).
+
+**Key results**
+- No cart events on 18 of the first 25 days.
+- Only 37% of `view_item` events look like a single product page.
+- The shipping step fires with checkout, so it isn't a real step.
+- 873 of 3,625 purchase sessions in the clean window have no cart event.
+- Repeats are 6.3% of recorded revenue. 450 purchase events have zero revenue.
+
+**Decisions:** main window Nov 26 to Jan 31, drop the shipping step, remove repeats from revenue.
+
+**Problems:** the `view_item` problem was noticed only after the funnel was first built, because events listed too many products. The audit was extended and a product-page funnel was added.
+
+**What changed in the plan:** the main funnel covers 67 days, not 92, and has no shipping step.
+
+## Step 3: Funnel (Dec 18, 2026)
+
+**Goal:** measure how many sessions reach each step, and where most are lost.
+
+**What was done**
+- Ran five queries, [sql/03a](sql/03a_open_funnel.sql) to [03e](sql/03e_closed_funnel_product_page.sql), with [src/step03_funnel.py](src/step03_funnel.py).
+- Wrote [docs/explained/03_funnel.md](docs/explained/03_funnel.md).
+
+**Key results** (closed funnel, Nov 26 to Jan 31)
+- 55,498 sessions looked at products, 14,559 added to cart (26.2%), 5,179 began checkout, 3,685 entered payment details and 2,738 purchased (4.9%).
+- The open funnel gives 3,625 purchase sessions (6.5%).
+- SQL and pandas agree exactly in all 6 comparisons.
+
+**Decisions:** the closed funnel is the main story, with the open one always beside it.
+
+**Problems:** none in the final version.
+
+**What changed in the plan:** step 4 must decide how far to trust the view-to-cart drop, since `view_item` mixes product pages and lists.
+
+**Data used in session 1:** 23.6 GB by dry run, about 2% of the free monthly 1 TiB.
