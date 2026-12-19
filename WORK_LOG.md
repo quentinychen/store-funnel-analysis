@@ -222,4 +222,4 @@ A diary of the project, newest entry last.
 
 **Problems:** removing files from old commits gives the commits new IDs. Nothing had been uploaded, so nobody was affected.
 
-**Waiting on Quentin:** installing the GitHub CLI and signing in.
+**Key results:** Quentin signed in to GitHub, and the repository was created and pushed.
