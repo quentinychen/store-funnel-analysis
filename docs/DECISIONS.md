@@ -80,6 +80,49 @@ Every real choice in the project: the options, the pick, the reason, and what wo
 - **Why:** repeats are 6.3% of recorded revenue. The zero-revenue purchases have no items either, so their value is missing, not zero.
 - **What would change it:** learning that zero-revenue purchases were tests or failed orders.
 
-## Still to decide
+## 12. Which drop to work on
 
-Primary hypothesis and smallest gap that matters (step 4), minimum segment size and statistical test (step 5).
+- **Options:** looked at products to cart (74% lost), or cart to checkout (64% lost).
+- **Picked:** cart to checkout.
+- **Why:** shoppers with a cart have shown interest, and the event is clearer.
+- **What would change it:** product views being recorded properly.
+
+## 13. Primary hypothesis
+
+- **Options:** compare devices, sources or seasons.
+- **Picked:** mobile against desktop at cart to checkout, written down first.
+- **Why:** device is never unknown in this data, and a team can act on it.
+- **Result:** the hypothesis was wrong.
+
+## 14. Smallest gap that matters
+
+- **Options:** any significant gap, or a size set by the business question.
+- **Picked:** 5 percentage points.
+- **Why:** it's about a one in seven change in the rate. Less wouldn't justify using the one change on mobile.
+- **What would change it:** a cheaper fix, which would be worth it for a smaller gap.
+
+## 15. Minimum segment size
+
+- **Picked:** 350 sessions per group.
+- **Why:** at that size, a rate near 36% is uncertain by about 5 points, which matches entry 14.
+- **What would change it:** a different smallest gap.
+
+## 16. Statistical methods
+
+- **Picked:** two-proportion z-test, Wilson intervals for one rate, Newcombe intervals for a gap, and Holm's correction for exploratory tests.
+- **Why:** they're standard for rates and simple to explain. No segment showed a gap, so a regression would add nothing.
+- **What would change it:** a gap that appeared only in some segments.
+
+## 17. The recommendation
+
+- **Options:** a mobile fix, guest checkout, more cart visits, apparel size guides, or a rebuilt cart page.
+- **Picked:** a rebuilt cart page for all devices.
+- **Why:** half the sessions that open it don't begin checkout, and most of those leave before the login page.
+- **What would change it:** finding that the page already shows full costs and delivery dates clearly.
+
+## 18. Primary metric for the test
+
+- **Options:** checkout starts, or purchases.
+- **Picked:** purchases, with checkout starts as the secondary metric.
+- **Why:** a page could push more people into checkout without selling more.
+- **Cost:** a longer test, 9 weeks against 3.

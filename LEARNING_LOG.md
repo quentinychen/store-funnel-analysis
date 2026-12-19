@@ -28,3 +28,13 @@
 | `melt` | Turns columns into rows | `src/step03_funnel.py` |
 | `shift(1)` | Puts the previous row's value beside this one | `src/step03_funnel.py` |
 | Independent check | The same answer from two different methods | `src/step03_funnel.py` |
+| Hypothesis | A statement that data could prove wrong | [step 4](docs/explained/04_hypothesis.md) |
+| Smallest gap that matters | A business choice, made before testing | `docs/hypothesis.md` |
+| Confidence interval | The range of values that fit the data | `src/rates.py` |
+| Two-proportion z-test | Compares two rates, allowing for chance | `src/rates.py` |
+| Independence | Sessions from one person aren't separate evidence | [step 5](docs/explained/05_deep_dive.md) |
+| Holm's correction | Raises p-values when many tests are run | `src/step06_supporting_views.py` |
+| Scenario sizing | Low, likely and high, from stated assumptions | `src/step07_sizing_and_test.py` |
+| Power calculation | How many users a test needs | `src/step07_sizing_and_test.py` |
+| Guardrail metric | Something that must not get worse | [step 8](docs/explained/08_ab_test.md) |
+| Relative and absolute lift | 10% more than 29.0% is 2.9 points | [step 8](docs/explained/08_ab_test.md) |

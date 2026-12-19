@@ -18,3 +18,8 @@ run_at,sql_file,dry_run_gb,rows
 2026-12-18T23:25:48,03e_closed_funnel_product_page.sql,2.0650,2
 2026-12-18T23:26:12,02d_items_per_event.sql,2.5484,21
 2026-12-18T23:26:35,03d_funnel_events.sql,2.0220,502959
+2026-12-18T23:50:01,05a_session_funnel.sql,1.7100,77318
+2026-12-18T23:50:35,05c_purchase_items.sql,1.1896,14089
+2026-12-18T23:50:51,05b_cart_items.sql,2.0220,302506
+2026-12-18T23:51:31,05d_pages_after_cart.sql,1.6332,462
+2026-12-18T23:52:04,05e_cart_to_checkout_path.sql,1.5903,15167

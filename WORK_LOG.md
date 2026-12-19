@@ -89,3 +89,91 @@ A diary of the project, newest entry last.
 **What changed in the plan:** step 4 must decide how far to trust the view-to-cart drop, since `view_item` mixes product pages and lists.
 
 **Data used in session 1:** 23.6 GB by dry run, about 2% of the free monthly 1 TiB.
+
+## Step 4: Hypothesis (Dec 18, 2026)
+
+**Goal:** choose one question and write it down before looking at any segment.
+
+**What was done**
+- Wrote and committed [docs/hypothesis.md](docs/hypothesis.md), then explained it in [docs/explained/04_hypothesis.md](docs/explained/04_hypothesis.md).
+
+**Key results:** none by design. The hypothesis is that mobile carts reach checkout less often than desktop carts. The smallest gap that matters is 5 points.
+
+**Decisions:** use the cart-to-checkout drop and not the bigger view-to-cart drop, because the bigger one starts from an unclear event.
+
+**Problems:** none.
+
+**What changed in the plan:** the plan said to take the biggest drop. We took the biggest one we could trust.
+
+## Step 5: Deep dive (Dec 18, 2026)
+
+**Goal:** test the hypothesis and find where carts stop.
+
+**What was done**
+- Ran five queries, [sql/05a](sql/05a_session_funnel.sql) to [05e](sql/05e_cart_to_checkout_path.sql), with [src/step05_deep_dive.py](src/step05_deep_dive.py).
+- Put the statistics in one shared file, [src/rates.py](src/rates.py).
+- Wrote [docs/explained/05_deep_dive.md](docs/explained/05_deep_dive.md).
+
+**Key results**
+- **The hypothesis was wrong.** Mobile 36.0%, desktop 35.3%, a gap of 0.7 points (95% interval -0.9 to +2.3).
+- The result is the same by user, in the open funnel and in all 16 segments checked.
+- 10,282 cart sessions opened the Shopping Cart page, and only 50.4% of them began checkout.
+
+**Decisions:** report the result as it is, and look for the loss on all devices.
+
+**Problems:** the devices are so alike that Google's privacy changes may have blurred a real difference. This is stated wherever the result is used.
+
+**What changed in the plan:** the deep dive now follows shoppers through the cart and login pages, which the plan didn't include.
+
+## Step 6: Supporting views (Dec 18, 2026)
+
+**Goal:** short answers on device, source, season and category.
+
+**What was done**
+- Ran [src/step06_supporting_views.py](src/step06_supporting_views.py) on saved data, with 11 tests and Holm's correction.
+- Wrote [docs/explained/06_supporting_views.md](docs/explained/06_supporting_views.md).
+
+**Key results**
+- Device differences are under 2 points at every step.
+- Looking-to-cart was 31.8% in the holiday weeks and 19.6% in January.
+- The two source fields rank groups in opposite order, so source isn't used.
+- Apparel is added most (9,231) and bought in the same session 12.4% of the time, against 16.9% overall.
+
+**Decisions:** drop the source split, as entry 6 in the decisions file said we would if the fields disagreed.
+
+**Problems:** an "unknown" category showed a rate of exactly 0%. It was caused by how categories were looked up. Fixed by leaving those rows out and reporting them.
+
+**What changed in the plan:** nothing.
+
+## Step 7: Recommendation (Dec 18, 2026)
+
+**Goal:** one change, with an honest estimate of its size.
+
+**What was done**
+- Ran [src/step07_sizing_and_test.py](src/step07_sizing_and_test.py), and read outside research on why shoppers abandon purchases.
+- Wrote [docs/explained/07_recommendation.md](docs/explained/07_recommendation.md) and [docs/decision_memo.md](docs/decision_memo.md).
+
+**Key results:** rebuild the cart page for all devices. Estimated 14, 68 or 274 extra orders (low, likely, high) over 67 days of similar traffic.
+
+**Decisions:** assume extra checkouts buy less often than today's.
+
+**Problems:** the likely case is small, about 4,720 USD. The memo says so.
+
+**What changed in the plan:** the recommendation targets the drop in the hypothesis, but not mobile.
+
+## Step 8: A/B test plan (Dec 18, 2026)
+
+**Goal:** show how the store would prove the change worked.
+
+**What was done**
+- Calculated sample sizes in the same script and wrote [docs/explained/08_ab_test.md](docs/explained/08_ab_test.md).
+
+**Key results:** a 10% lift in purchases needs 3,942 users per group, about 9 weeks. A 2% lift would take about 4 years.
+
+**Decisions:** purchases are the primary metric, and users are split, not sessions.
+
+**Problems:** the likely effect is too small for this test to detect. The plan argues for a bold change and warns that the result may be unclear.
+
+**What changed in the plan:** nothing.
+
+**Data used so far:** 31.7 GB by dry run, about 3% of the free monthly 1 TiB.

@@ -11,3 +11,8 @@ Ideas for improving the project, to choose from at the end.
 | Work out which of the 12 listed products was really added, using quantity | 2 | Medium | Makes the product category view possible |
 | Time between steps, such as cart to checkout | 3 | Small | Shows whether people hesitate or leave at once |
 | Funnel by user over 7 days | 3 | Medium | Credits shoppers who come back to buy |
+| Look at what happened for all carts from Dec 21 to Jan 17 | 5 | Medium | The checkout rate dropped on every device and recovered, which is unexplained |
+| Follow the 4,277 cart sessions that never opened the cart page | 5 | Medium | The largest single part of the loss |
+| Match products between cart and purchase by more than exact name | 6 | Medium | Would make the category rates trustworthy |
+| Let the reader change the sizing assumptions in the dashboard | 7 | Small | Interactive, and shows the estimate is open to challenge |
+| Simulate the A/B test 1,000 times to show how often it finds the lift | 8 | Medium | Makes 80% power easy to see and explain |

@@ -1,0 +1,4 @@
+device,carts,never_opened_cart_page,opened_cart_page,left_without_login_page,left_after_login_page,began_checkout,cart_page_to_checkout
+all,14559,4277,10282,3725,1378,5179,0.5036957790313169
+desktop,8433,2501,5932,2156,802,2974,0.5013486176668914
+mobile,5816,1681,4135,1494,547,2094,0.5064087061668682
