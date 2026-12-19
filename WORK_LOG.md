@@ -22,6 +22,7 @@ A diary of the project, newest entry last.
 
 **Problems and fixes**
 - `python` opens a Microsoft Store placeholder on this PC. Fix: use `py`, or `.venv\Scripts\python.exe` inside the project.
+- `gcloud` failed with "running scripts is disabled on this system". PowerShell blocks script files (`.ps1`) by default, and it picked `gcloud.ps1`. Fix: type `gcloud.cmd`, which does the same job. No security setting was changed.
 
 **What changed in the plan**
 - Python 3.13 is used, not 3.12, because it was already installed.

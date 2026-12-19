@@ -59,7 +59,7 @@ Parquet is a file format for tables, like CSV but smaller and faster. It also re
 
 ### Signing in (Application Default Credentials)
 
-`gcloud auth application-default login` opens the browser, you sign in to Google, and a key is saved in your Windows user folder. Python finds it there by itself. No password or key is ever written in this project, which is why the code is safe to publish.
+`gcloud.cmd auth application-default login` opens the browser, you sign in to Google, and a key is saved in your Windows user folder. Python finds it there by itself. No password or key is ever written in this project, which is why the code is safe to publish.
 
 ## The code, piece by piece
 
@@ -124,6 +124,8 @@ The choices with their reasons are in [DECISIONS.md](../DECISIONS.md).
 ## Problems along the way
 
 Typing `python` on this PC gives "Python was not found". The cause is that Windows ships a placeholder called `python` that only points to the Microsoft Store. The real Python is started with `py`. Inside this project, use `.venv\Scripts\python.exe`, which always works and always uses the right packages.
+
+Typing `gcloud` gave "running scripts is disabled on this system". PowerShell has a safety rule, the **execution policy**, that blocks script files ending in `.ps1`. Google installs both `gcloud.ps1` and `gcloud.cmd`, and PowerShell picks the first. Typing `gcloud.cmd` runs the other one, which the rule doesn't cover. The common advice online is to loosen the policy, but that weakens a protection for no gain here.
 
 ## Mistakes beginners usually make here
 
