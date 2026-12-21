@@ -97,6 +97,6 @@ Every query does a free dry run first. All of them together read about 32 GB of 
 
 ## How I built this
 
-I built this project with Claude Code, which wrote the code, queries and documentation.
+I wanted to answer a question a store would really face: with budget for one funnel change, which should it be, and how would it know the change worked? I set up the BigQuery and GitHub side on my own machine and built the analysis with Claude's help, including the code and documentation.
 
-**TODO (Quentin):** in your own words, say what you decided, checked, rebuilt and learned yourself.
+I planned it so the data could prove me wrong: check the tracking first, write down the hypothesis before comparing devices, and only then recommend a change.
